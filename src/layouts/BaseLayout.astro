@@ -6,6 +6,7 @@ import interLatin from "@fontsource-variable/inter/files/inter-latin-wght-normal
 import monoLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 import Icon from "../components/Icon.astro";
 import Lockup from "../components/Lockup.astro";
+import { socials } from "../lib/socials";
 import { APP_STORE_ID } from "../lib/stores";
 
 interface Props {
@@ -39,18 +40,6 @@ const pageUrl = new URL(pagePath, Astro.site);
 const shareImage = new URL("/og-image.png", Astro.site);
 const downloadHref = current === "home" ? "#download" : "/#download";
 const year = new Date().getFullYear();
-
-// Social links are hidden for now. To show them, uncomment this and the list in the footer.
-// const socials = [
-//   {
-//     name: "Facebook",
-//     icon: "fa-brands:facebook",
-//     href: "https://www.facebook.com/profile.php?id=61591517877112",
-//   },
-//   { name: "Instagram", icon: "fa-brands:instagram", href: "https://www.instagram.com/traveldotapp/" },
-//   { name: "X", icon: "fa-brands:x-twitter", href: "https://x.com/TravelDotApp" },
-//   { name: "YouTube", icon: "fa-brands:youtube", href: "https://www.youtube.com/@TravelDotApp" },
-// ] as const;
 ---
 
 <html lang="en">
@@ -139,7 +128,6 @@ const year = new Date().getFullYear();
             <a class="footer-link" href="/terms">
               Terms of Service
             </a>
-            {/*
             <ul class="socials">
               {socials.map((s) => (
                 <li>
@@ -149,7 +137,6 @@ const year = new Date().getFullYear();
                 </li>
               ))}
             </ul>
-            */}
           </nav>
         </div>
       </footer>
