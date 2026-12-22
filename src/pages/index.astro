@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ExampleResult from "../components/ExampleResult.astro";
 import Icon, { type IconName } from "../components/Icon.astro";
 import MinnesotaMap from "../components/MinnesotaMap.astro";
+import { socials } from "../lib/socials";
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../lib/stores";
 
 const shows: [IconName, string][] = [
@@ -18,13 +19,14 @@ const shows: [IconName, string][] = [
   ],
 ];
 
-// Tells search engines who publishes the site. No `sameAs` while the social links stay hidden.
+// Tells search engines who publishes the site and which social profiles are ours.
 const organization = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "TravelDot",
   url: Astro.site?.href,
   logo: new URL("/apple-touch-icon.png", Astro.site).href,
+  sameAs: socials.map((s) => s.href),
 };
 ---
 
